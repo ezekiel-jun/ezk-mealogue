@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>식사 기록 앱 브랜딩 기획안</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .brand-icon {
+            font-size: 3rem;
+        }
+
+        .brand-title h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .brand-subtitle {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .color-palette {
+            margin: 25px 0;
+        }
+
+        .color-palette h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .colors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .color-item {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 80px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .color-box:hover {
+            transform: scale(1.05);
+        }
+
+        .color-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .color-code {
+            font-size: 0.75rem;
+            color: #666;
+            font-family: 'Courier New', monospace;
+        }
+
+        .section {
+            margin: 20px 0;
+        }
+
+        .section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .section li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .slogan {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 4px solid;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .comparison-table h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 2px;
+        }
+
+        /* Brand-specific styles */
+        .meoklog .brand-header { background: linear-gradient(135deg, #A7C7A2 0%, #7A8C74 100%); color: white; border-radius: 12px; padding: 20px; border: none; }
+        .meoklog .slogan { border-left-color: #A7C7A2; }
+        .meoklog .section li:before { color: #A7C7A2; }
+
+        .meokme .brand-header { background: linear-gradient(135deg, #FFB6A0 0%, #FCD667 100%); color: white; border-radius: 12px; padding: 20px; border: none; }
+        .meokme .slogan { border-left-color: #FFB6A0; }
+        .meokme .section li:before { color: #FFB6A0; }
+
+        .girok .brand-header { background: linear-gradient(135deg, #DCC5A2 0%, #9B958A 100%); color: white; border-radius: 12px; padding: 20px; border: none; }
+        .girok .slogan { border-left-color: #7A4A35; }
+        .girok .section li:before { color: #7A4A35; }
+
+        @media (max-width: 768px) {
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .brand-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ 식사 기록 앱 브랜딩 기획안</h1>
+            <p>세 가지 콘셉트 비교 및 디자인 시스템</p>
+        </header>
+
+        <div class="brands-grid">
+            <!-- 먹로그 -->
+            <div class="brand-card meoklog">
+                <div class="brand-header">
+                    <div class="brand-icon">🥢</div>
+                    <div class="brand-title">
+                        <h2>먹로그 (Meoklog)</h2>
+                        <p class="brand-subtitle">나의 식사 데이터베이스</p>
+                    </div>
+                </div>
+
+                <div class="color-palette">
+                    <h3>🎨 컬러 팔레트</h3>
+                    <div class="colors">
+                        <div class="color-item">
+                            <div class="color-box" style="background: #A7C7A2;"></div>
+                            <div class="color-name">Sage Green</div>
+                            <div class="color-code">#A7C7A2</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #E57C46;"></div>
+                            <div class="color-name">Terracotta</div>
+                            <div class="color-code">#E57C46</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #F8F8F5; border: 1px solid #ddd;"></div>
+                            <div class="color-name">Off-White</div>
+                            <div class="color-code">#F8F8F5</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #3A3A3A;"></div>
+                            <div class="color-name">Charcoal</div>
+                            <div class="color-code">#3A3A3A</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #7A8C74;"></div>
+                            <div class="color-name">Muted Olive</div>
+                            <div class="color-code">#7A8C74</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>🪶 톤앤매너</h3>
+                    <ul>
+                        <li>미니멀 + 카드뷰 중심</li>
+                        <li>도표나 통계 뷰 포함</li>
+                        <li>가볍게 적는 식사 로그</li>
+                        <li>배달·재주문 중심</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>✏️ 디자인 요소</h3>
+                    <ul>
+                        <li>폰트: Pretendard, Noto Sans KR</li>
+                        <li>아이콘: Line style (Lucide)</li>
+                        <li>약간 둥근 모서리</li>
+                    </ul>
+                </div>
+
+                <div class="slogan">
+                    "한 끼 한 끼, 나의 입맛 데이터로 남기다."
+                </div>
+            </div>
+
+            <!-- 먹미 -->
+            <div class="brand-card meokme">
+                <div class="brand-header">
+                    <div class="brand-icon">🍙</div>
+                    <div class="brand-title">
+                        <h2>먹미 (MeokMe)</h2>
+                        <p class="brand-subtitle">나만의 먹기록 다이어리</p>
+                    </div>
+                </div>
+
+                <div class="color-palette">
+                    <h3>🎨 컬러 팔레트</h3>
+                    <div class="colors">
+                        <div class="color-item">
+                            <div class="color-box" style="background: #FFB6A0;"></div>
+                            <div class="color-name">Peach Pink</div>
+                            <div class="color-code">#FFB6A0</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #FCD667;"></div>
+                            <div class="color-name">Honey Yellow</div>
+                            <div class="color-code">#FCD667</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #FFF8EE; border: 1px solid #ddd;"></div>
+                            <div class="color-name">Cream White</div>
+                            <div class="color-code">#FFF8EE</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #5C5047;"></div>
+                            <div class="color-name">Brown Gray</div>
+                            <div class="color-code">#5C5047</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #BEEAD2;"></div>
+                            <div class="color-name">Mint Green</div>
+                            <div class="color-code">#BEEAD2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>🪶 톤앤매너</h3>
+                    <ul>
+                        <li>둥근 박스, 스티커형 버튼</li>
+                        <li>그림일기 톤</li>
+                        <li>감정과 표정이 드러남</li>
+                        <li>개인 다이어리 느낌</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>✏️ 디자인 요소</h3>
+                    <ul>
+                        <li>폰트: Spoqa Han Sans Neo (Rounded)</li>
+                        <li>아이콘: Flat illustration</li>
+                        <li>약간의 손그림 느낌</li>
+                    </ul>
+                </div>
+
+                <div class="slogan">
+                    "나의 입맛, 나의 하루를 기록해요."
+                </div>
+            </div>
+
+            <!-- 기록식탁 -->
+            <div class="brand-card girok">
+                <div class="brand-header">
+                    <div class="brand-icon">🍽️</div>
+                    <div class="brand-title">
+                        <h2>기록식탁</h2>
+                        <p class="brand-subtitle">추억의 식탁 기록</p>
+                    </div>
+                </div>
+
+                <div class="color-palette">
+                    <h3>🎨 컬러 팔레트</h3>
+                    <div class="colors">
+                        <div class="color-item">
+                            <div class="color-box" style="background: #DCC5A2;"></div>
+                            <div class="color-name">Warm Beige</div>
+                            <div class="color-code">#DCC5A2</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #7A4A35;"></div>
+                            <div class="color-name">Wine Brown</div>
+                            <div class="color-code">#7A4A35</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #FAF7F2; border: 1px solid #ddd;"></div>
+                            <div class="color-name">Ivory White</div>
+                            <div class="color-code">#FAF7F2</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #3C2F2F;"></div>
+                            <div class="color-name">Dark Sepia</div>
+                            <div class="color-code">#3C2F2F</div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-box" style="background: #9B958A;"></div>
+                            <div class="color-name">Sage Gray</div>
+                            <div class="color-code">#9B958A</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>🪶 톤앤매너</h3>
+                    <ul>
+                        <li>여백 중심 디자인</li>
+                        <li>사진 + 짧은 텍스트 구조</li>
+                        <li>식사 사진이 주인공</li>
+                        <li>감정의 기록, 프리미엄 감성</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>✏️ 디자인 요소</h3>
+                    <ul>
+                        <li>폰트: SUIT / Noto Serif KR</li>
+                        <li>아이콘: Outline + Fill 혼합</li>
+                        <li>세라믹 느낌의 일러스트</li>
+                    </ul>
+                </div>
+
+                <div class="slogan">
+                    "당신의 식탁이 남긴 이야기를 기록합니다."
+                </div>
+            </div>
+        </div>
+
+        <!-- 비교 테이블 -->
+        <div class="comparison-table">
+            <h2>✨ 브랜드 콘셉트 비교</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>항목</th>
+                        <th>🥢 먹로그</th>
+                        <th>🍙 먹미</th>
+                        <th>🍽️ 기록식탁</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>핵심 키워드</strong></td>
+                        <td><span class="tag" style="background: #A7C7A2; color: white;">기록·분석</span></td>
+                        <td><span class="tag" style="background: #FFB6A0; color: white;">감정·일상</span></td>
+                        <td><span class="tag" style="background: #DCC5A2; color: #333;">감성·추억</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>메인 컬러</strong></td>
+                        <td>Sage Green (#A7C7A2)</td>
+                        <td>Peach Pink (#FFB6A0)</td>
+                        <td>Warm Beige (#DCC5A2)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>분위기</strong></td>
+                        <td>모던, 정돈</td>
+                        <td>귀엽고 밝음</td>
+                        <td>고급스럽고 잔잔</td>
+                    </tr>
+                    <tr>
+                        <td><strong>추천 폰트</strong></td>
+                        <td>Pretendard</td>
+                        <td>Spoqa Han Sans</td>
+                        <td>Noto Serif KR</td>
+                    </tr>
+                    <tr>
+                        <td><strong>아이콘 톤</strong></td>
+                        <td>라인형</td>
+                        <td>플랫/라운드형</td>
+                        <td>심플·세리프형</td>
+                    </tr>
+                    <tr>
+                        <td><strong>대표 사용자</strong></td>
+                        <td>체계적 기록자</td>
+                        <td>감정형 개인</td>
+                        <td>감성형·공유형</td>
+                    </tr>
+                    <tr>
+                        <td><strong>주요 기능</strong></td>
+                        <td>데이터 중심<br>배달/리뷰 이력 관리</td>
+                        <td>개인 감성 중심<br>일기장 톤</td>
+                        <td>스토리/추억 중심<br>프리미엄 웹앱</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
